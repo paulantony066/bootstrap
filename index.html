@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Layout Patterns</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            padding-top: 56px;
+        }
+        
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, #007bff, #6c757d);
+            margin: 2rem 0;
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .gallery-card {
+            transition: transform 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background-color: rgb(221, 193, 193);
+        }
+        
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .diagonal-section {
+            min-height: 60vh;
+            background: #f8f9fa;
+        }
+        
+        .diagonal-image {
+            background: url('https://picsum.photos/400/300') no-repeat center;
+            background-size: cover;
+            height: 300px;
+            border-radius: 8px;
+        }
+        
+        .sidebar {
+            background: #343a40;
+            min-height: 400px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-toggle {
+            background: #495057;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        
+        .liquid-footer {
+            background: linear-gradient(45deg, #2c3e50, #34495e);
+            color: white;
+            padding: 3rem 0;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+        }
+        
+        .btn-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 123, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-code me-2"></i>Bootstrap Patterns
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#center-stage">Center Stage</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#grid-equals">Grid Equals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#module-tabs">Module Tabs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#accordion">Accordion</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#collapsible">Collapsible</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#diagonal">Diagonal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#liquid">Liquid</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Center Stage Layout -->
+    <section id="center-stage" class="hero-section d-flex justify-content-center align-items-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h1 class="display-2 fw-bold mb-4">Center Stage Layout</h1>
+                    <p class="lead mb-5">Perfect vertical and horizontal centering using Bootstrap's flexbox utilities</p>
+                    <button class="btn btn-light btn-lg px-5 py-3 btn-pulse">
+                        <i class="fas fa-rocket me-2"></i>Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- 2. Grid of Equals -->
+    <section id="grid-equals" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 display-4">Grid of Equals</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card gallery-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-laptop-code fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Web Development</h5>
+                            <p class="card-text">Creating responsive and interactive websites using modern technologies and best practices.</p>
+                            <a href="#" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card gallery-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-mobile-alt fa-3x text-success mb-3"></i>
+                            <h5 class="card-title">Mobile Apps</h5>
+                            <p class="card-text">Building cross-platform mobile applications with seamless user experiences.</p>
+                            <a href="#" class="btn btn-success">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card gallery-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-paint-brush fa-3x text-warning mb-3"></i>
+                            <h5 class="card-title">UI/UX Design</h5>
+                            <p class="card-text">Designing beautiful and intuitive interfaces that provide excellent user experiences.</p>
+                            <a href="#" class="btn btn-warning">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card gallery-card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-chart-line fa-3x text-danger mb-3"></i>
+                            <h5 class="card-title">Data Analytics</h5>
+                            <p class="card-text">Analyzing data to provide insights and drive business decisions through visualization.</p>
+                            <a href="#" class="btn btn-danger">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- 3. Module Tabs -->
+    <section id="module-tabs" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 display-4">Module Tabs</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <ul class="nav nav-tabs nav-justified" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="about-tab" data-bs-toggle="tab" data-bs-target="#about" type="button" role="tab">
+                                <i class="fas fa-info-circle me-2"></i>About Us
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="services-tab" data-bs-toggle="tab" data-bs-target="#services" type="button" role="tab">
+                                <i class="fas fa-cogs me-2"></i>Services
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact" type="button" role="tab">
+                                <i class="fas fa-envelope me-2"></i>Contact
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content p-4 border border-top-0" id="myTabContent">
+                        <div class="tab-pane fade show active" id="about" role="tabpanel">
+                            <h4>About Our Company</h4>
+                            <p>We are a leading technology company specializing in innovative solutions for modern businesses. Our team of experienced professionals is dedicated to delivering high-quality products and services that exceed expectations.</p>
+                            <p>Founded in 2010, we have grown to become a trusted partner for companies worldwide, helping them achieve their digital transformation goals through cutting-edge technology and strategic consulting.</p>
+                        </div>
+                        <div class="tab-pane fade" id="services" role="tabpanel">
+                            <h4>Our Services</h4>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Custom Software Development</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Cloud Infrastructure Solutions</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Mobile Application Development</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Digital Marketing & SEO</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>24/7 Technical Support</li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane fade" id="contact" role="tabpanel">
+                            <h4>Get In Touch</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><i class="fas fa-map-marker-alt text-primary me-2"></i>123 Tech Street, Digital City, TC 12345</p>
+                                    <p><i class="fas fa-phone text-primary me-2"></i>+1 (555) 123-4567</p>
+                                    <p><i class="fas fa-envelope text-primary me-2"></i>contact@example.com</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><i class="fas fa-clock text-primary me-2"></i>Mon-Fri: 9:00 AM - 6:00 PM</p>
+                                    <p><i class="fas fa-globe text-primary me-2"></i>www.example.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- 4. Accordion -->
+    <section id="accordion" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 display-4">Accordion FAQ</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    <i class="fas fa-question-circle me-2"></i>What services do you offer?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We offer a comprehensive range of digital services including web development, mobile app development, UI/UX design, cloud solutions, and digital marketing. Our team specializes in creating custom solutions tailored to your specific business needs.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    <i class="fas fa-clock me-2"></i>How long does a typical project take?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Project timelines vary depending on complexity and scope. Simple websites typically take 2-4 weeks, while complex applications can take 3-6 months. We provide detailed project timelines during our initial consultation and keep you updated throughout the development process.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    <i class="fas fa-dollar-sign me-2"></i>What are your pricing models?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We offer flexible pricing models including fixed-price projects, hourly rates, and monthly retainers. Our pricing depends on project complexity, timeline, and specific requirements. We provide detailed quotes after understanding your needs during our free consultation.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                    <i class="fas fa-headset me-2"></i>Do you provide ongoing support?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, we provide comprehensive ongoing support and maintenance services. This includes regular updates, security patches, performance optimization, and technical support. We offer different support packages to match your specific needs and budget.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- 5. Collapsible Panels -->
+    <section id="collapsible" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 display-4">Collapsible Panels</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <button class="sidebar-toggle mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu">
+                        <i class="fas fa-bars me-2"></i>Toggle Menu
+                    </button>
+                    <div class="collapse show" id="sidebarMenu">
+                        <div class="sidebar rounded p-3">
+                            <h5 class="text-white mb-3">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </h5>
+                            <ul class="nav flex-column">
+                                <li class="nav-item mb-2">
+                                    <a class="nav-link text-light" href="#" onclick="showContent('home')">
+                                        <i class="fas fa-home me-2"></i>Home
+                                    </a>
+                                </li>
+                                <li class="nav-item mb-2">
+                                    <a class="nav-link text-light" href="#" onclick="showContent('dashboard')">
+                                        <i class="fas fa-chart-bar me-2"></i>Dashboard
+                                    </a>
+                                </li>
+                                <li class="nav-item mb-2">
+                                    <a class="nav-link text-light" href="#" onclick="showContent('settings')">
+                                        <i class="fas fa-cog me-2"></i>Settings
+                                    </a>
+                                </li>
+                                <li class="nav-item mb-2">
+                                    <a class="nav-link text-light" href="#" onclick="showContent('profile')">
+                                        <i class="fas fa-user me-2"></i>Profile
+                                    </a>
+                                </li>
+                                <li class="nav-item mb-2">
+                                    <a class="nav-link text-light" href="#" onclick="showContent('help')">
+                                        <i class="fas fa-question-circle me-2"></i>Help
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <div id="content-area">
+                                <div id="home-content" class="content-section">
+                                    <h4><i class="fas fa-home me-2 text-primary"></i>Home</h4>
+                                    <p>Welcome to your dashboard! This is the home section where you can find an overview of your activities and quick access to important features.</p>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="card bg-primary text-white mb-3">
+                                                <div class="card-body">
+                                                    <h5>25</h5>
+                                                    <p>Active Projects</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="card bg-success text-white mb-3">
+                                                <div class="card-body">
+                                                    <h5>128</h5>
+                                                    <p>Completed Tasks</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="dashboard-content" class="content-section d-none">
+                                    <h4><i class="fas fa-chart-bar me-2 text-success"></i>Dashboard</h4>
+                                    <p>Here you can view detailed analytics and reports about your projects and performance metrics.</p>
+                                    <div class="progress mb-3">
+                                        <div class="progress-bar" role="progressbar" style="width: 75%">75% Complete</div>
+                                    </div>
+                                </div>
+                                <div id="settings-content" class="content-section d-none">
+                                    <h4><i class="fas fa-cog me-2 text-warning"></i>Settings</h4>
+                                    <p>Configure your preferences and manage your account settings here.</p>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="notifications">
+                                        <label class="form-check-label" for="notifications">Enable Notifications</label>
+                                    </div>
+                                </div>
+                                <div id="profile-content" class="content-section d-none">
+                                    <h4><i class="fas fa-user me-2 text-info"></i>Profile</h4>
+                                    <p>Manage your personal information and update your profile details.</p>
+                                    <button class="btn btn-outline-primary">Edit Profile</button>
+                                </div>
+                                <div id="help-content" class="content-section d-none">
+                                    <h4><i class="fas fa-question-circle me-2 text-secondary"></i>Help</h4>
+                                    <p>Find answers to common questions and access support resources.</p>
+                                    <button class="btn btn-outline-secondary">Contact Support</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- 6. Diagonal Balance Layout -->
+    <section id="diagonal" class="diagonal-section py-5">
+        <div class="container h-100">
+            <h2 class="text-center mb-5 display-4">Diagonal Balance Layout</h2>
+            <div class="row h-75 align-items-stretch">
+                <div class="col-lg-6 d-flex align-items-start">
+                    <div class="diagonal-image w-100"></div>
+                </div>
+                <div class="col-lg-6 d-flex align-items-end">
+                    <div class="text-content mt-auto">
+                        <h3 class="mb-3">Creative Design Balance</h3>
+                        <p class="lead">This diagonal balance layout creates visual interest by positioning elements at opposite corners, creating a dynamic flow that guides the eye across the page.</p>
+                        <p>The image anchors the top-left corner while the text content is positioned in the bottom-right, creating a balanced composition that works beautifully on all device sizes.</p>
+                        <button class="btn btn-primary btn-lg">
+                            <i class="fas fa-arrow-right me-2"></i>Learn More
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- 7. Liquid Layout -->
+    <footer id="liquid" class="liquid-footer">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5><i class="fas fa-building me-2"></i>Company</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">About Us</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Our Team</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Careers</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">News</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5><i class="fas fa-cogs me-2"></i>Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">Web Development</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Mobile Apps</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">UI/UX Design</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Consulting</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5><i class="fas fa-life-ring me-2"></i>Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">Help Center</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Documentation</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Contact Us</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5><i class="fas fa-share-alt me-2"></i>Follow Us</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-light fs-4"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-light fs-4"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-light fs-4"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-light fs-4"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <div class="mt-3">
+                        <h6>Newsletter Signup</h6>
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email">
+                            <button class="btn btn-light" type="button">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2025 Bootstrap Patterns. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Made with <i class="fas fa-heart text-danger"></i> using Bootstrap 5</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Active navigation highlight
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.offsetHeight;
+                if (window.pageYOffset >= sectionTop && window.pageYOffset < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Collapsible content switcher
+        function showContent(contentType) {
+            // Hide all content sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('d-none');
+            });
+            
+            // Show selected content
+            const targetContent = document.getElementById(contentType + '-content');
+            if (targetContent) {
+                targetContent.classList.remove('d-none');
+            }
+
+            // Update active state in sidebar
+            document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                link.classList.remove('active', 'bg-primary');
+            });
+            event.target.classList.add('active', 'bg-primary');
+        }
+
+        // Card hover effects
+        document.querySelectorAll('.gallery-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Tab switching with custom effects
+        document.querySelectorAll('#myTab button').forEach(tab => {
+            tab.addEventListener('shown.bs.tab', function(event) {
+                const targetPane = document.querySelector(event.target.getAttribute('data-bs-target'));
+                targetPane.style.opacity = '0';
+                setTimeout(() => {
+                    targetPane.style.opacity = '1';
+                    targetPane.style.transform = 'translateX(0)';
+                }, 50);
+            });
+        });
+
+        // Accordion animation enhancements
+        document.querySelectorAll('.accordion-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                setTimeout(() => {
+                    if (this.classList.contains('collapsed')) {
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                }, 200);
+            });
+        });
+
+        // Newsletter signup functionality
+        document.querySelector('.liquid-footer .btn-light').addEventListener('click', function() {
+            const emailInput = this.previousElementSibling;
+            const email = emailInput.value.trim();
+            
+            if (email && isValidEmail(email)) {
+                // Simulate newsletter signup
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                this.classList.add('btn-success');
+                this.classList.remove('btn-light');
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-paper-plane"></i>';
+                    this.classList.remove('btn-success');
+                    this.classList.add('btn-light');
+                    emailInput.value = '';
+                }, 2000);
+                
+                // Show success message
+                showNotification('Thank you for subscribing!', 'success');
+            } else {
+                showNotification('Please enter a valid email address', 'error');
+            }
+        });
+
+        // Email validation function
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Notification system
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'success' ? 'success' : 'danger'} position-fixed`;
+            notification.style.cssText = 'top: 80px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'} me-2"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Initialize tooltips and popovers if needed
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize any tooltips
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+
+            // Add loading animation to buttons
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    if (this.classList.contains('btn-pulse')) return;
+                    
+                    const originalContent = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Loading...';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalContent;
+                        this.disabled = false;
+                    }, 1000);
+                });
+            });
+
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe cards and sections for animations
+            document.querySelectorAll('.card, .tab-content, .accordion').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+
+        // Progress bar animation
+        function animateProgressBars() {
+            document.querySelectorAll('.progress-bar').forEach(bar => {
+                const width = bar.style.width || bar.getAttribute('style').match(/width:\s*(\d+%)/)[1];
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.transition = 'width 1s ease-in-out';
+                    bar.style.width = width;
+                }, 500);
+            });
+        }
+
+        // Call progress bar animation when dashboard content is shown
+        const originalShowContent = showContent;
+        showContent = function(contentType) {
+            originalShowContent.call(this, contentType);
+            if (contentType === 'dashboard') {
+                setTimeout(animateProgressBars, 200);
+            }
+        };
+
+        // Add typing effect to hero text
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Counter animation for statistics
+        function animateCounters() {
+            document.querySelectorAll('.card h5').forEach(counter => {
+                if (!isNaN(counter.textContent)) {
+                    const target = parseInt(counter.textContent);
+                    let count = 0;
+                    const increment = target / 50;
+                    
+                    const timer = setInterval(() => {
+                        count += increment;
+                        if (count >= target) {
+                            counter.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            counter.textContent = Math.ceil(count);
+                        }
+                    }, 50);
+                }
+            });
+        }
+
+        // Trigger counter animation when home content is visible
+        const homeSection = document.getElementById('home-content');
+        if (homeSection) {
+            const homeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setTimeout(animateCounters, 500);
+                        homeObserver.unobserve(entry.target);
+                    }
+                });
+            });
+            homeObserver.observe(homeSection);
+        }
+
+        console.log('Bootstrap Layout Patterns - All scripts loaded successfully!');
+    </script>
